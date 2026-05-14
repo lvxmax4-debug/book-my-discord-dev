@@ -1,0 +1,659 @@
+# MAX Development — Simplified Discord Hire Version
+
+Replace your current HTML with the following updated version.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAX Development - Premium Discord Development</title>
+
+    <style>
+        :root {
+            --deep-blue: #0a1428;
+            --deep-cyan: #00d4ff;
+            --deep-emerald: #00ff88;
+            --silver: #c0c0c0;
+            --white-glow: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            background: var(--deep-blue);
+            color: var(--white-glow);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 1200px;
+            z-index: 999;
+            padding: 1rem 2rem;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--deep-cyan), var(--deep-emerald));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--deep-cyan);
+            opacity: 1;
+        }
+
+        /* Progress Bar */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg,#00d4ff,#00ff88);
+            z-index: 99999;
+        }
+
+        /* Background */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .bg-gif {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(12px) brightness(0.32) saturate(1.4);
+            opacity: 0.22;
+        }
+
+        .dark-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                rgba(10, 20, 40, 0.96) 0%,
+                rgba(0, 10, 30, 0.98) 50%,
+                rgba(15, 25, 50, 0.96) 100%);
+            z-index: 1;
+        }
+
+        .glow-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 25% 25%, rgba(0, 212, 255, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(0, 255, 136, 0.12) 0%, transparent 50%);
+            z-index: 2;
+        }
+
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--deep-cyan) 0%, transparent 70%);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120px) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 140px 0 100px;
+        }
+
+        .hero-avatar {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 80px rgba(0, 212, 255, 0.6);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 7rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--white-glow) 0%, var(--deep-cyan) 40%, var(--deep-emerald) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.85;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 48px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg,#00d4ff 0%,#00ff88 100%);
+            color: #001018;
+            box-shadow: 0 10px 40px rgba(0,212,255,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 20px 60px rgba(0,212,255,0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.08);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.14);
+        }
+
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white-glow) 0%, var(--deep-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            opacity: 0.8;
+            margin-bottom: 4rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            padding: 3rem;
+            text-align: center;
+            transition: 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top,
+                rgba(0,212,255,0.15),
+                transparent 70%);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .tech-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 2rem;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+        }
+
+        .team-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            border: 4px solid rgba(255,255,255,0.25);
+            box-shadow: 0 0 32px rgba(0,0,0,0.5);
+        }
+
+        .footer {
+            padding: 6rem 0 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .discord-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#5865F2,#7289DA);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            color: white;
+            z-index: 999;
+            box-shadow: 0 20px 50px rgba(88,101,242,0.5);
+            transition: 0.4s;
+        }
+
+        .discord-float:hover {
+            transform: scale(1.1) translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progressBar"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <h2 class="logo">MAX Development</h2>
+
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#team">Team</a>
+                <a href="#hire">Hire</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Background -->
+    <div class="background-container">
+        <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmdmZzRrd2twNWF6eWFyOTA5M2s4YWo0YmhhNDZqeTZ0ajI1bzdsZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/w6CSuHkVBELhzRoXiL/giphy.gif"
+             class="bg-gif"
+             alt="Background">
+
+        <div class="dark-overlay"></div>
+        <div class="glow-overlay"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <img src="https://cdn.discordapp.com/avatars/1469928466106548245/4cf1088449a4d0181e577780c4be6c18.png?size=4096"
+                 alt="MAX"
+                 class="hero-avatar">
+
+            <h1>MAX Development</h1>
+
+            <p class="hero-subtitle">
+                Professional Discord Bot & Server Development.
+                Join our Discord server and hire developers directly.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="https://discord.gg/Dw3xuWtKmD"
+                   target="_blank"
+                   class="btn btn-primary">
+                   💬 Join Discord
+                </a>
+
+                <a href="#team" class="btn btn-secondary">
+                    View Team
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Premium Services</h2>
+
+            <p class="section-subtitle">
+                Professional Discord development solutions
+            </p>
+
+            <div class="grid">
+
+                <div class="glass card">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #00ff88, #64ffaa);">🤖</div>
+                    <h3>Discord Bots</h3>
+                    <p>Custom moderation, ticket, AI and utility bots.</p>
+                </div>
+
+                <div class="glass card">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #ffd700, #ffed4e);">⚙️</div>
+                    <h3>Server Setup</h3>
+                    <p>Professional channels, permissions and role systems.</p>
+                </div>
+
+                <div class="glass card">
+                    <div class="tech-icon" style="background: linear-gradient(135deg, #00d4ff, #64e6ff);">🔒</div>
+                    <h3>Security Systems</h3>
+                    <p>Advanced anti-raid, anti-nuke and moderation systems.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section id="team" class="section">
+        <div class="container">
+            <h2 class="section-title">Expert Team</h2>
+
+            <p class="section-subtitle">
+                Join our Discord and work directly with developers
+            </p>
+
+            <div class="grid">
+
+                <div class="glass card">
+                    <img src="https://cdn.discordapp.com/avatars/1469928466106548245/4cf1088449a4d0181e577780c4be6c18.png?size=4096"
+                         alt="MAX"
+                         class="team-avatar">
+
+                    <h3>MAX</h3>
+                    <p>Founder & Lead Developer</p>
+
+                    <a href="https://discord.gg/Dw3xuWtKmD"
+                       target="_blank"
+                       class="btn btn-primary">
+                       💬 Hire MAX
+                    </a>
+                </div>
+
+                <div class="glass card">
+                    <img src="https://cdn.discordapp.com/avatars/1497847943045058640/12b0e37ab31a2cb021baab5247cfe924.png?size=4096"
+                         alt="Sophia"
+                         class="team-avatar">
+
+                    <h3>Sophia</h3>
+                    <p>UI/UX Designer</p>
+
+                    <a href="https://discord.gg/Dw3xuWtKmD"
+                       target="_blank"
+                       class="btn btn-primary">
+                       💬 Hire Sophia
+                    </a>
+                </div>
+
+                <div class="glass card">
+                    <img src="https://cdn.discordapp.com/avatars/887918451409166426/3f52a7c296ae2ec99984d878a4663f45.png?size=4096"
+                         alt="Peter"
+                         class="team-avatar">
+
+                    <h3>Peter</h3>
+                    <p>Frontend Developer</p>
+
+                    <a href="https://discord.gg/Dw3xuWtKmD"
+                       target="_blank"
+                       class="btn btn-primary">
+                       💬 Hire Peter
+                    </a>
+                </div>
+
+                <div class="glass card">
+                    <img src="https://cdn.discordapp.com/avatars/1295680020915818521/29e52b0c54eeec98847c38be8dd26fa2.png?size=4096"
+                         alt="Devpatel"
+                         class="team-avatar">
+
+                    <h3>Devpatel</h3>
+                    <p>Backend Developer</p>
+
+                    <a href="https://discord.gg/Dw3xuWtKmD"
+                       target="_blank"
+                       class="btn btn-primary">
+                       💬 Hire Devpatel
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Hire -->
+    <section id="hire" class="section">
+        <div class="container">
+            <h2 class="section-title">Ready To Start?</h2>
+
+            <p class="section-subtitle">
+                Join our Discord server and open a ticket to hire developers.
+            </p>
+
+            <div style="text-align:center;">
+                <a href="https://discord.gg/Dw3xuWtKmD"
+                   target="_blank"
+                   class="btn btn-primary"
+                   style="font-size:1.2rem;padding:22px 60px;">
+                   🚀 Join Discord & Hire Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <h3 style="font-size: 2rem; margin-bottom: 1rem;">
+                MAX Development
+            </h3>
+
+            <p style="opacity:0.7; margin-bottom:2rem;">
+                Premium Discord Development Services
+            </p>
+
+            <a href="https://discord.gg/Dw3xuWtKmD"
+               target="_blank"
+               class="btn btn-secondary">
+               💬 Join Discord Server
+            </a>
+
+            <p style="opacity:0.5; margin-top:3rem;">
+                © 2026 MAX Development. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Discord Button -->
+    <a href="https://discord.gg/Dw3xuWtKmD"
+       target="_blank"
+       class="discord-float">
+       💬
+    </a>
+
+    <script>
+
+        // Particles
+        function initParticles() {
+            const container = document.getElementById('particles');
+            const count = window.innerWidth < 768 ? 30 : 60;
+
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 4 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+
+            document.getElementById('progressBar').style.width = progress + '%';
+        });
+
+        // Parallax
+        let ticking = false;
+
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const bg = document.querySelector('.bg-gif');
+
+            bg.style.transform = `translateY(${scrolled * 0.25}px) scale(1.03)`;
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+        });
+
+    </script>
+</body>
+</html>
+```
